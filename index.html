@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Färghjulet – blanda, matcha och lär dig färg</title>
+  <meta name="description" content="Blanda färger som en konstnär, hitta komplementfärgerna i färghjulet och sortera varmt och kallt – sen quiz!">
+  <meta name="theme-color" content="#3b4fb8">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+    <section class="screen" id="home">
+      <h1>Färghjulet</h1>
+      <p class="lead">Blanda färger som en konstnär, hitta komplementfärgerna i färghjulet och sortera varmt och kallt – sen quiz!</p>
+      <div class="stations"><button class="station" data-go="mix" type="button"><span class="emoji">🖌️</span><b>Blanda</b><small>gör nya färger av tre</small><i id="star-mix"></i></button><button class="station" data-go="wheel" type="button"><span class="emoji">🎡</span><b>Färghjulet</b><small>hitta komplementfärgen</small><i id="star-wheel"></i></button><button class="station" data-go="warm" type="button"><span class="emoji">🔥</span><b>Varmt eller kallt?</b><small>sortera färgerna snabbt</small><i id="star-warm"></i></button><button class="station" data-go="quiz" type="button"><span class="emoji">📝</span><b>Quiz</b><small>åtta frågor om färg</small><i id="star-quiz"></i></button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+    <section class="screen" id="mix" hidden>
+      <h2>Blanda <span class="count" id="mix-count"></span></h2>
+      <p class="task" id="mix-task"></p>
+      <div class="stage"><svg class="bowl" viewBox="0 0 240 150" aria-hidden="true"><ellipse cx="120" cy="40" rx="110" ry="30" fill="#e8e2d8"/><path d="M10 40a110 100 0 0 0 220 0" fill="#f4efe6" stroke="#cfc6b8" stroke-width="4"/><ellipse id="paint" cx="120" cy="44" rx="96" ry="22" fill="#fff"/></svg>
+        <div class="row" id="in-bowl"></div></div>
+      <div class="row tubes" id="tubes"></div>
+      <div class="row"><button class="back" id="mix-empty" type="button">🧽 Töm skålen</button><button class="primary" id="mix-go" type="button">Klar!</button></div>
+      <p class="feedback" id="mix-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="wheel" hidden>
+      <h2>Färghjulet <span class="count" id="wh-count"></span></h2>
+      <p class="task" id="wh-task"></p>
+      <div class="stage"><svg id="wheel-svg" class="wheel" viewBox="-120 -120 240 240" aria-label="Färghjulet – tryck på en färg"></svg></div>
+      <p class="feedback" id="wh-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="warm" hidden>
+      <h2>Varmt eller kallt? <span class="count" id="wa-count"></span></h2>
+      <p class="task">Är färgen <b>varm</b> (som eld och sol) eller <b>kall</b> (som vatten och is)? Snabbt – <span id="wa-time"></span></p>
+      <div class="swatch" id="swatch"></div>
+      <div class="row big"><button class="primary warmb" id="wa-warm" type="button">🔥 Varm</button><button class="secondary coldb" id="wa-cold" type="button">❄️ Kall</button></div>
+      <p class="streak" id="wa-streak"></p>
+      <p class="feedback" id="wa-fb" aria-live="assertive"></p>
+    </section>
+    <section class="screen" id="quiz" hidden>
+      <h2>Quiz <span class="count" id="q-count"></span></h2>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
